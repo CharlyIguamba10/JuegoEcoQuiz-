@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eco Quiz Ecuador 🔥</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg1:#0f8a45;--bg2:#021a0f;--accent:#00ff88;
+  --glow:rgba(0,255,136,0.7);--card:rgba(0,0,0,0.35);--border:rgba(0,255,136,0.25);
+}
+body{font-family:'Nunito',sans-serif;background:radial-gradient(ellipse at top,var(--bg1),var(--bg2));color:white;text-align:center;min-height:100vh;overflow-x:hidden;transition:background 0.8s ease;}
+.bg-orbs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.18;animation:floatOrb linear infinite;}
+.orb1{width:500px;height:500px;background:var(--accent);top:-100px;left:-100px;animation-duration:18s;}
+.orb2{width:350px;height:350px;background:var(--accent);bottom:-80px;right:-80px;animation-duration:14s;animation-delay:-7s;}
+.orb3{width:250px;height:250px;background:var(--accent);top:40%;left:50%;animation-duration:22s;animation-delay:-11s;}
+@keyframes floatOrb{0%{transform:translate(0,0) scale(1);}33%{transform:translate(40px,-30px) scale(1.1);}66%{transform:translate(-30px,40px) scale(0.95);}100%{transform:translate(0,0) scale(1);}}
+.particles{position:fixed;inset:0;pointer-events:none;z-index:0;}
+.particle{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--accent);opacity:0;animation:rise linear infinite;}
+@keyframes rise{0%{transform:translateY(100vh) scale(0);opacity:0;}10%{opacity:0.6;}90%{opacity:0.2;}100%{transform:translateY(-20px) scale(1.5);opacity:0;}}
+.oculto{display:none!important;}
+.page{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;}
+.card{width:100%;max-width:650px;background:var(--card);backdrop-filter:blur(20px);border-radius:28px;border:1px solid var(--border);padding:36px 30px;box-shadow:0 0 60px rgba(0,255,136,0.08),0 20px 60px rgba(0,0,0,0.5);animation:cardIn 0.5s cubic-bezier(.34,1.56,.64,1) both;}
+@keyframes cardIn{from{opacity:0;transform:translateY(30px) scale(0.95);}to{opacity:1;transform:translateY(0) scale(1);}}
+#logoEco{width:140px;height:140px;filter:drop-shadow(0 0 30px var(--glow));animation:spin 10s linear infinite,pulse 3s ease-in-out infinite;margin-bottom:10px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+@keyframes pulse{0%,100%{filter:drop-shadow(0 0 20px var(--glow));}50%{filter:drop-shadow(0 0 45px var(--glow));}}
+h1{font-family:'Orbitron',monospace;font-size:clamp(1.4rem,4vw,2rem);letter-spacing:2px;background:linear-gradient(90deg,var(--accent),#fff,var(--accent));background-size:200%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 3s linear infinite;margin-bottom:8px;}
+@keyframes shimmer{to{background-position:200%;}}
+h2{font-size:1.2rem;font-weight:700;margin:8px 0;}
+h3{font-size:1rem;font-weight:400;opacity:0.85;margin:6px 0;}
+input[type=text]{width:100%;padding:14px 18px;font-size:16px;font-family:'Nunito',sans-serif;border-radius:14px;border:2px solid var(--border);background:rgba(255,255,255,0.07);color:white;margin:12px 0;outline:none;transition:border 0.3s,box-shadow 0.3s;}
+input[type=text]::placeholder{color:rgba(255,255,255,0.4);}
+input[type=text]:focus{border-color:var(--accent);box-shadow:0 0 20px rgba(0,255,136,0.25);}
+button{width:100%;padding:15px;margin:7px 0;font-size:16px;font-family:'Nunito',sans-serif;font-weight:900;border-radius:16px;border:none;cursor:pointer;letter-spacing:1px;position:relative;overflow:hidden;transition:transform 0.15s,box-shadow 0.2s;}
+button::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,0.12),transparent);pointer-events:none;}
+button:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 8px 30px rgba(0,0,0,0.4);}
+button:active{transform:scale(0.97);}
+.btn-primary{background:linear-gradient(135deg,#00ff88,#00cc66);color:#001b10;box-shadow:0 4px 25px rgba(0,255,136,0.35);}
+.btn-facil{background:linear-gradient(135deg,#39ff14,#00e040);color:#001a00;box-shadow:0 4px 25px rgba(57,255,20,0.4);text-shadow:0 1px 0 rgba(255,255,255,0.3);}
+.btn-medio{background:linear-gradient(135deg,#ffe600,#ffaa00);color:#1a0e00;box-shadow:0 4px 25px rgba(255,200,0,0.45);}
+.btn-dificil{background:linear-gradient(135deg,#ff2d2d,#cc0000);color:#fff;box-shadow:0 4px 25px rgba(255,0,0,0.45);text-shadow:0 1px 2px rgba(0,0,0,0.4);}
+.btn-danger{background:linear-gradient(135deg,#ff5555,#cc2222);color:white;box-shadow:0 4px 20px rgba(200,0,0,0.3);}
+.btn-info{background:linear-gradient(135deg,#00ccff,#0077cc);color:white;box-shadow:0 4px 20px rgba(0,150,255,0.35);}
+.btn-gold{background:linear-gradient(135deg,#ffd700,#ff8c00);color:#1a0e00;box-shadow:0 4px 20px rgba(255,180,0,0.4);}
+#opciones{display:flex;flex-direction:column;gap:10px;margin:16px 0;}
+.opcion-btn{background:rgba(255,255,255,0.06);color:white;border:1px solid rgba(255,255,255,0.12);text-align:left;padding:14px 18px;border-radius:14px;font-size:15px;font-family:'Nunito',sans-serif;font-weight:700;transition:background 0.2s,border 0.2s,transform 0.15s;}
+.opcion-btn:hover{background:rgba(255,255,255,0.14);border-color:var(--accent);}
+.opcion-btn.correcta{background:linear-gradient(135deg,#00ff88,#00cc55)!important;color:#001a00!important;border-color:#00ff88;box-shadow:0 0 25px rgba(0,255,136,0.5);transform:scale(1.02);}
+.opcion-btn.incorrecta{background:linear-gradient(135deg,#ff4444,#cc0000)!important;color:white!important;border-color:#ff4444;box-shadow:0 0 25px rgba(255,0,0,0.4);}
+.hud{display:flex;justify-content:space-around;align-items:center;background:rgba(0,0,0,0.3);border-radius:16px;padding:12px 10px;margin-bottom:16px;border:1px solid var(--border);}
+.hud-item{display:flex;flex-direction:column;align-items:center;gap:2px;}
+.hud-label{font-size:10px;opacity:0.6;letter-spacing:1px;text-transform:uppercase;}
+.hud-value{font-size:1.4rem;font-family:'Orbitron',monospace;font-weight:700;color:var(--accent);}
+#timerVal{transition:color 0.3s;}
+.timer-low{color:#ff4444!important;animation:blink 0.5s infinite;}
+@keyframes blink{50%{opacity:0.4;}}
+#pregunta{font-size:1.1rem;font-weight:700;line-height:1.5;margin:10px 0 4px;min-height:50px;}
+#mensaje{min-height:28px;font-size:1rem;font-weight:700;padding:6px 0;transition:all 0.3s;}
+#nivelBadge{display:inline-block;padding:5px 18px;border-radius:30px;font-size:12px;font-family:'Orbitron',monospace;letter-spacing:2px;font-weight:700;margin-bottom:8px;border:1px solid currentColor;}
+.progress-wrap{background:rgba(255,255,255,0.08);border-radius:10px;height:6px;margin:10px 0;overflow:hidden;}
+.progress-bar{height:100%;border-radius:10px;background:linear-gradient(90deg,var(--accent),#00ccff);transition:width 0.4s ease;box-shadow:0 0 10px var(--accent);}
+.sep{height:1px;background:var(--border);margin:14px 0;}
+.btn-row{display:flex;gap:10px;margin-top:12px;}
+.btn-row button{margin:0;}
+@keyframes correct{0%{transform:scale(1);}50%{transform:scale(1.05);}100%{transform:scale(1);}}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-8px);}75%{transform:translateX(8px);}}
+.anim-correct{animation:correct 0.4s ease;}
+.anim-wrong{animation:shake 0.4s ease;}
+
+/* ===== SISTEMA PIN ===== */
+.pin-box{
+  background:rgba(0,255,136,0.08);
+  border:2px solid var(--accent);
+  border-radius:18px;
+  padding:16px 20px;
+  margin:14px 0;
+  text-align:center;
+}
+.pin-codigo{
+  font-family:'Orbitron',monospace;
+  font-size:2rem;font-weight:900;
+  color:var(--accent);letter-spacing:6px;
+  text-shadow:0 0 20px var(--accent);
+  margin:6px 0;
+}
+.pin-label{font-size:0.75rem;opacity:0.6;letter-spacing:2px;text-transform:uppercase;}
+.pin-copy{
+  background:rgba(0,255,136,0.15);border:1px solid var(--accent);
+  color:var(--accent);border-radius:10px;padding:6px 18px;
+  font-size:0.85rem;font-weight:700;cursor:pointer;
+  width:auto;margin:6px auto 0;display:inline-block;letter-spacing:1px;
+}
+.tab-row{display:flex;gap:0;margin-bottom:16px;border-radius:14px;overflow:hidden;border:1px solid var(--border);}
+.tab-btn{flex:1;padding:12px;font-size:0.9rem;font-weight:900;font-family:'Nunito',sans-serif;border:none;cursor:pointer;background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.5);transition:all 0.2s;letter-spacing:0.5px;}
+.tab-btn.activo{background:var(--accent);color:#001a00;}
+.tab-btn::after{display:none;}
+
+/* ===== RANKING ===== */
+.ranking-list{list-style:none;padding:0;margin:12px 0;text-align:left;}
+.ranking-item{
+  display:flex;align-items:center;gap:12px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:12px 16px;
+  margin-bottom:8px;
+  transition:transform 0.2s;
+  animation:cardIn 0.4s ease both;
+}
+.ranking-item:hover{transform:translateX(4px);}
+.rank-pos{
+  font-family:'Orbitron',monospace;font-size:1.2rem;font-weight:900;
+  min-width:36px;text-align:center;
+}
+.rank-pos.gold{color:#ffd700;text-shadow:0 0 12px #ffd700;}
+.rank-pos.silver{color:#c0c0c0;text-shadow:0 0 10px #c0c0c0;}
+.rank-pos.bronze{color:#cd7f32;text-shadow:0 0 10px #cd7f32;}
+.rank-name{flex:1;font-weight:700;font-size:1rem;}
+.rank-pts{font-family:'Orbitron',monospace;color:var(--accent);font-size:1rem;font-weight:700;}
+.rank-you{border-color:var(--accent)!important;background:rgba(0,255,136,0.08)!important;}
+.rank-empty{opacity:0.5;font-size:0.95rem;padding:16px 0;text-align:center;}
+
+/* ===== PANTALLA RESULTADOS ===== */
+.resultados-lista{list-style:none;padding:0;margin:12px 0;text-align:left;max-height:340px;overflow-y:auto;padding-right:4px;}
+.resultados-lista::-webkit-scrollbar{width:4px;}
+.resultados-lista::-webkit-scrollbar-thumb{background:var(--accent);border-radius:4px;}
+.res-item{
+  border-radius:14px;padding:12px 16px;margin-bottom:10px;
+  border:1px solid;
+  animation:cardIn 0.35s ease both;
+}
+.res-item.ok{
+  background:rgba(0,255,136,0.08);border-color:rgba(0,255,136,0.35);
+}
+.res-item.fail{
+  background:rgba(255,68,68,0.08);border-color:rgba(255,68,68,0.35);
+}
+.res-item.skip{
+  background:rgba(255,170,0,0.08);border-color:rgba(255,170,0,0.35);
+}
+.res-header{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.res-icon{font-size:1.2rem;}
+.res-num{font-size:0.75rem;opacity:0.6;font-family:'Orbitron',monospace;}
+.res-pregunta{font-size:0.9rem;font-weight:700;line-height:1.4;margin-bottom:6px;}
+.res-respuesta{font-size:0.82rem;font-weight:700;padding:4px 10px;border-radius:8px;display:inline-block;margin:2px 0;}
+.res-respuesta.tu-resp-ok{background:rgba(0,255,136,0.2);color:#00ff88;}
+.res-respuesta.tu-resp-fail{background:rgba(255,68,68,0.2);color:#ff6666;}
+.res-respuesta.correcta-resp{background:rgba(0,255,136,0.15);color:#00ff88;}
+.res-respuesta.skip-resp{background:rgba(255,170,0,0.2);color:#ffaa00;}
+.res-stats{
+  display:flex;gap:10px;justify-content:center;
+  margin:12px 0;flex-wrap:wrap;
+}
+.res-stat{
+  background:rgba(255,255,255,0.06);border-radius:12px;
+  border:1px solid var(--border);
+  padding:10px 18px;min-width:80px;
+}
+.res-stat-val{font-family:'Orbitron',monospace;font-size:1.4rem;font-weight:700;color:var(--accent);}
+.res-stat-lbl{font-size:0.72rem;opacity:0.6;text-transform:uppercase;letter-spacing:1px;margin-top:2px;}
+</style>
+</head>
+<body>
+
+<div class="bg-orbs">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+</div>
+<div class="particles" id="particles"></div>
+
+<!-- REGISTRO -->
+<div id="pRegistro" class="page">
+  <div class="card">
+    <img id="logoEco" src="https://cdn-icons-png.flaticon.com/512/3079/3079374.png" alt="eco">
+    <h1>🌿 ECO QUIZ</h1>
+    <h3>🇪🇨 Unidad Educativa Cayambe</h3>
+    <div class="sep"></div>
+    <!-- TABS -->
+    <div class="tab-row">
+      <button class="tab-btn activo" id="tabNuevo" onclick="cambiarTab('nuevo')">✨ Nuevo jugador</button>
+      <button class="tab-btn" id="tabPin" onclick="cambiarTab('pin')">🔑 Tengo un PIN</button>
+    </div>
+    <!-- NUEVO JUGADOR -->
+    <div id="secNuevo">
+      <input type="text" id="nombre" placeholder="✏️ Ingresa tu nombre..." autofocus>
+      <button class="btn-primary" onclick="registrar()">🚀 EMPEZAR</button>
+    </div>
+    <!-- INGRESAR PIN -->
+    <div id="secPin" class="oculto">
+      <h3 style="margin-bottom:4px;">Ingresa tu PIN para recuperar tu cuenta</h3>
+      <input type="text" id="inputPin" placeholder="🔑 Ej: ECO-4821" maxlength="8" style="text-transform:uppercase;letter-spacing:3px;font-family:'Orbitron',monospace;font-size:1.2rem;text-align:center;">
+      <button class="btn-info" onclick="entrarConPin()">🔓 ENTRAR CON PIN</button>
+      <p id="msgPin" style="min-height:22px;font-size:0.9rem;margin-top:4px;"></p>
+    </div>
+  </div>
+</div>
+
+<!-- MENÚ -->
+<div id="pMenu" class="page oculto">
+  <div class="card">
+    <h1>🎮 ELIGE DIFICULTAD</h1>
+    <h2 id="bienvenida"></h2>
+    <h3 id="puntosTotales"></h3>
+    <!-- PIN del jugador -->
+    <div class="pin-box" id="pinDisplay">
+      <div class="pin-label">🔑 Tu PIN de acceso</div>
+      <div class="pin-codigo" id="pinJugador">---</div>
+      <div style="font-size:0.78rem;opacity:0.6;margin-bottom:6px;">Úsalo en otro teléfono para entrar a tu cuenta</div>
+      <button class="pin-copy" onclick="copiarPin()">📋 Copiar PIN</button>
+    </div>
+    <div class="sep"></div>
+    <button class="btn-facil" onclick="iniciar('facil')">🟢 FÁCIL</button>
+    <button class="btn-medio" onclick="iniciar('medio')">🟡 MEDIO</button>
+    <button class="btn-dificil" onclick="iniciar('dificil')">🔴 DIFÍCIL</button>
+    <div class="sep"></div>
+    <button class="btn-gold" onclick="verRanking()">🏆 VER RANKING</button>
+    <div class="sep"></div>
+    <div class="btn-row">
+      <button class="btn-danger" onclick="cambiarJugador()">👤 Cambiar jugador</button>
+      <button class="btn-info" onclick="borrarTodo()">🗑️ Borrar todo</button>
+    </div>
+  </div>
+</div>
+
+<!-- JUEGO -->
+<div id="pJuego" class="page oculto">
+  <div class="card" id="juegoCard">
+    <div id="nivelBadge">FÁCIL</div>
+    <div class="hud">
+      <div class="hud-item">
+        <span class="hud-label">⏱ TIEMPO</span>
+        <span class="hud-value" id="timerVal">15</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">⭐ PUNTOS</span>
+        <span class="hud-value" id="puntosVal">0</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">❤️ VIDAS</span>
+        <span class="hud-value" id="vidasVal">3</span>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar" style="width:0%"></div>
+    </div>
+    <p id="pregunta"></p>
+    <div id="opciones"></div>
+    <p id="mensaje"></p>
+    <div class="sep"></div>
+    <div class="btn-row">
+      <button class="btn-info" onclick="volverMenuPrincipal()">🏠 Menú</button>
+      <button class="btn-primary" onclick="reiniciar()">🔄 Reiniciar</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTADOS FINALES -->
+<div id="pResultados" class="page oculto">
+  <div class="card">
+    <h1 id="resTitle">📋 RESULTADOS</h1>
+    <h2 id="resSubtitle"></h2>
+    <div class="sep"></div>
+    <div class="res-stats" id="resStats"></div>
+    <div class="sep"></div>
+    <h3 style="margin-bottom:8px;font-size:0.95rem;opacity:0.7;letter-spacing:1px;">📝 DETALLE DE PREGUNTAS</h3>
+    <ul class="resultados-lista" id="resultadosLista"></ul>
+    <div class="sep"></div>
+    <div class="btn-row">
+      <button class="btn-gold" onclick="verRanking()">🏆 Ranking</button>
+      <button class="btn-primary" onclick="reiniciar()">🔄 Jugar de nuevo</button>
+    </div>
+    <button class="btn-info" style="margin-top:8px;" onclick="volverMenuPrincipal()">🏠 Menú principal</button>
+  </div>
+</div>
+
+<!-- RANKING -->
+<div id="pRanking" class="page oculto">
+    <div class="card">
+      <h1>🏆 RANKING</h1>
+      <h3 style="margin-bottom:4px;">Top jugadores — Puntos acumulados</h3>
+      <div class="sep"></div>
+      <ul class="ranking-list" id="rankingList"></ul>
+      <div class="sep"></div>
+      <button class="btn-primary" onclick="volverMenuPrincipal()">🏠 Volver al menú</button>
+    </div>
+  </div>
+  
+  <audio id="bien" src="https://www.soundjay.com/buttons/sounds/button-3.mp3"></audio>
+  <audio id="mal" src="https://www.soundjay.com/buttons/sounds/button-10.mp3"></audio>
+  
+  <script>
+  /* ===== PARTÍCULAS ===== */
+  (function(){
+    const c=document.getElementById('particles');
+    for(let i=0;i<22;i++){
+      const p=document.createElement('div');
+      p.className='particle';
+      p.style.left=Math.random()*100+'vw';
+      p.style.animationDuration=(6+Math.random()*10)+'s';
+      p.style.animationDelay=(-Math.random()*16)+'s';
+      p.style.width=p.style.height=(2+Math.random()*4)+'px';
+      c.appendChild(p);
+    }
+  })();
+  
+  /* ===== TEMAS ===== */
+  const temas={
+    registro:{bg:'radial-gradient(ellipse at top,#0f8a45,#021a0f)',accent:'#00ff88',glow:'rgba(0,255,136,0.7)',orb:'#00ff88',border:'rgba(0,255,136,0.25)'},
+    menu:{bg:'radial-gradient(ellipse at top,#0a2a6e,#020818)',accent:'#4da6ff',glow:'rgba(77,166,255,0.7)',orb:'#2266ff',border:'rgba(77,166,255,0.25)'},
+    facil:{bg:'radial-gradient(ellipse at top,#006600,#001400)',accent:'#39ff14',glow:'rgba(57,255,20,0.8)',orb:'#00ff00',border:'rgba(57,255,20,0.3)'},
+    medio:{bg:'radial-gradient(ellipse at top,#7a5500,#1a0f00)',accent:'#ffe600',glow:'rgba(255,200,0,0.8)',orb:'#ffcc00',border:'rgba(255,220,0,0.3)'},
+    dificil:{bg:'radial-gradient(ellipse at top,#7a0000,#1a0000)',accent:'#ff3333',glow:'rgba(255,50,50,0.8)',orb:'#ff0000',border:'rgba(255,50,50,0.3)'}
+  };
+  
+  function aplicarTema(t){
+    const tema=temas[t];
+    document.body.style.background=tema.bg;
+    const r=document.documentElement.style;
+    r.setProperty('--accent',tema.accent);
+    r.setProperty('--glow',tema.glow);
+    r.setProperty('--border',tema.border);
+    document.querySelectorAll('.orb').forEach(o=>{o.style.background=tema.orb;});
+    const logo=document.getElementById('logoEco');
+    if(logo) logo.style.filter=`drop-shadow(0 0 30px ${tema.glow})`;
+  }
+  
+  function mostrar(id){
+    ['pRegistro','pMenu','pJuego','pResultados','pRanking'].forEach(p=>document.getElementById(p).classList.add('oculto'));
+    document.getElementById(id).classList.remove('oculto');
+  }
+  
+  /* ===== DATOS ===== */
+  let jugador='',nivel='',preguntas=[],idx=0,puntos=0,vidas=3,intervalo=null,tiempo=15;
+  // Historial: {pregunta, opciones, correcta, elegida, tipoResultado} -> 'ok','fail','skip'
+  let historial=[];
+  
+  let preguntasDB={
+    facil:[
+      {texto:"¿Qué significa cuidar el medio ambiente?",opciones:["A) Contaminar más","B) Proteger la naturaleza","C) Botar basura en la calle","D) Quemar plástico"],correcta:1},
+      {texto:"¿Cuál es una forma de reciclar?",opciones:["A) Mezclar basura","B) Reutilizar botellas","C) Quemar papel","D) Tirar todo al río"],correcta:1},
+      {texto:"¿Qué debemos hacer con la basura?",opciones:["A) Tirarla en la calle","B) Separarla en reciclaje","C) Botarla al río","D) Enterrarla en el patio"],correcta:1},
+      {texto:"¿Qué recurso natural nos da el aire limpio?",opciones:["A) Árboles","B) Plástico","C) Cemento","D) Vidrio"],correcta:0},
+      {texto:"¿Qué debemos ahorrar en casa para cuidar el planeta?",opciones:["A) Agua y energía","B) Basura","C) Plástico","D) Humo"],correcta:0},
+      {texto:"¿Qué es el reciclaje?",opciones:["A) Quemar basura","B) Reutilizar materiales","C) Tirar todo","D) Contaminar"],correcta:1},
+      {texto:"¿Qué ayuda a limpiar el aire?",opciones:["A) Árboles","B) Autos","C) Fábricas","D) Basura"],correcta:0},
+      {texto:"¿Dónde debemos botar la basura?",opciones:["A) En el piso","B) En tachos","C) En el río","D) En la calle"],correcta:1},
+      {texto:"¿Qué reduce la contaminación?",opciones:["A) Reutilizar","B) Botar basura","C) Quemar plástico","D) Contaminar agua"],correcta:0},
+      {texto:"¿Qué es una acción sostenible?",opciones:["A) Cuidar el planeta","B) Destruir bosques","C) Contaminar ríos","D) Botar basura"],correcta:0}
+    ],
+    medio:[
+      {texto:"¿Por qué es importante reciclar en la Unidad Educativa Cayambe?",opciones:["A) Para ensuciar más","B) Para reducir contaminación","C) Para gastar recursos","D) Para botar basura"],correcta:1},
+      {texto:"¿Cómo ayuda el cuidado del agua al medio ambiente?",opciones:["A) No ayuda","B) Conserva recursos naturales","C) Contamina más","D) Genera basura"],correcta:1},
+      {texto:"¿Qué acción reduce el uso de plástico?",opciones:["A) Usar botellas reutilizables","B) Botar plástico","C) Quemar plástico","D) Comprar más plástico"],correcta:0},
+      {texto:"¿Qué ocurre si contaminamos el agua?",opciones:["A) Mejora el planeta","B) Daña la vida acuática","C) No pasa nada","D) Limpia el aire"],correcta:1},
+      {texto:"¿Cómo podemos cuidar la energía en la escuela?",opciones:["A) Dejar luces encendidas","B) Apagar luces innecesarias","C) Usar más electricidad","D) Romper focos"],correcta:1},
+      {texto:"¿Qué es la reforestación?",opciones:["A) Cortar árboles","B) Plantar árboles","C) Quemar bosques","D) Contaminar"],correcta:1},
+      {texto:"¿Por qué es importante cuidar los ecosistemas?",opciones:["A) Para destruirlos","B) Para mantener equilibrio natural","C) Para contaminar","D) Para eliminar animales"],correcta:1},
+      {texto:"¿Qué acción ayuda al desarrollo sostenible?",opciones:["A) Uso responsable de recursos","B) Desperdiciar agua","C) Contaminar ríos","D) Botar basura"],correcta:0},
+      {texto:"¿Qué problema causa la basura en el suelo?",opciones:["A) Mejora el ambiente","B) Contaminación","C) Más oxígeno","D) Más agua limpia"],correcta:1},
+      {texto:"¿Cómo puede ayudar un estudiante al ambiente?",opciones:["A) Contaminando","B) Reciclando y cuidando recursos","C) Botando basura","D) Quemando plástico"],correcta:1},
+      {texto:"¿Por qué es importante separar residuos orgánicos e inorgánicos?",opciones:["A) Para complicar la basura","B) Para facilitar el reciclaje","C) Para botarlos juntos","D) Para quemarlos"],correcta:1},
+      {texto:"¿Qué efecto tiene la contaminación del aire en la salud?",opciones:["A) Mejora la respiración","B) Provoca enfermedades respiratorias","C) No afecta","D) Solo afecta a plantas"],correcta:1},
+      {texto:"¿Qué acción ayuda a reducir el consumo de agua en casa?",opciones:["A) Dejar la llave abierta","B) Duchas cortas","C) Lavar sin control","D) Contaminar el agua"],correcta:1},
+      {texto:"¿Qué material es más fácil de reciclar?",opciones:["A) Vidrio","B) Mezcla de basura","C) Agua sucia","D) Humo"],correcta:0},
+      {texto:"¿Qué es la contaminación ambiental?",opciones:["A) Aire limpio","B) Introducción de sustancias dañinas al ambiente","C) Plantar árboles","D) Reciclar"],correcta:1},
+      {texto:"¿Qué provoca la tala excesiva de árboles?",opciones:["A) Más oxígeno","B) Deforestación","C) Aire limpio","D) Más biodiversidad"],correcta:1},
+      {texto:"¿Cuál es una consecuencia del cambio climático?",opciones:["A) Clima estable","B) Derretimiento de glaciares","C) Aire más limpio","D) Más árboles"],correcta:1},
+      {texto:"¿Qué significa consumo responsable?",opciones:["A) Comprar sin pensar","B) Usar solo lo necesario","C) Botar productos","D) Contaminar más"],correcta:1},
+      {texto:"¿Qué ayuda a disminuir la basura en la escuela?",opciones:["A) Usar productos reutilizables","B) Botar todo","C) Romper cosas","D) Mezclar residuos"],correcta:0},
+      {texto:"¿Qué recurso natural es renovable?",opciones:["A) Petróleo","B) Energía solar","C) Gas","D) Carbón"],correcta:1}
+    ],
+    dificil:[
+      {texto:"¿Cómo contribuye la educación ambiental al desarrollo sostenible en Cayambe?",opciones:["A) No tiene impacto","B) Forma ciudadanos responsables con el ambiente","C) Solo es teoría","D) Aumenta la contaminación"],correcta:1},
+      {texto:"¿Por qué el cambio climático es un problema global?",opciones:["A) No afecta nada","B) Afecta ecosistemas y vida humana","C) Solo afecta animales","D) Solo ocurre en ciudades"],correcta:1},
+      {texto:"¿Qué impacto tiene la deforestación en el planeta?",opciones:["A) Mejora el aire","B) Reduce biodiversidad","C) Limpia ríos","D) Mejora clima"],correcta:1},
+      {texto:"¿Cómo influye la contaminación en la salud humana?",opciones:["A) Mejora la salud","B) Causa enfermedades","C) No afecta","D) Cura enfermedades"],correcta:1},
+      {texto:"¿Qué relación existe entre desarrollo sostenible y recursos naturales?",opciones:["A) No están relacionados","B) Uso responsable de recursos","C) Destruir recursos","D) Contaminar"],correcta:1},
+      {texto:"¿Por qué es importante reducir la huella ecológica?",opciones:["A) Para contaminar más","B) Para cuidar el planeta","C) Para gastar recursos","D) Para destruir naturaleza"],correcta:1},
+      {texto:"¿Qué papel tienen los estudiantes en la sostenibilidad ambiental?",opciones:["A) No tienen papel","B) Son agentes de cambio","C) Solo observan","D) Contaminan"],correcta:1},
+      {texto:"¿Cómo ayuda la educación ambiental en las escuelas?",opciones:["A) Promueve conciencia ecológica","B) Aumenta contaminación","C) No sirve","D) Destruye ecosistemas"],correcta:0},
+      {texto:"¿Qué significa consumo responsable?",opciones:["A) Comprar sin control","B) Usar solo lo necesario","C) Botar todo","D) Contaminar más"],correcta:1},
+      {texto:"¿Por qué es importante proteger la biodiversidad?",opciones:["A) Para destruir especies","B) Para mantener equilibrio del planeta","C) Para eliminar animales","D) Para contaminar"],correcta:1},
+      {texto:"¿Cuál es la principal causa del aumento del efecto invernadero?",opciones:["A) Plantación de árboles","B) Emisión de gases contaminantes","C) Uso de bicicletas","D) Reciclaje"],correcta:1},
+      {texto:"¿Qué gas es más responsable del calentamiento global?",opciones:["A) Oxígeno","B) Dióxido de carbono (CO2)","C) Nitrógeno","D) Helio"],correcta:1},
+      {texto:"¿Qué significa biodiversidad?",opciones:["A) Cantidad de edificios","B) Variedad de especies en un ecosistema","C) Tipo de clima","D) Nivel de contaminación"],correcta:1},
+      {texto:"¿Qué consecuencia tiene la deforestación masiva?",opciones:["A) Más oxígeno","B) Pérdida de hábitats naturales","C) Más lluvia limpia","D) Menos animales contaminantes"],correcta:1},
+      {texto:"¿Qué es la capa de ozono?",opciones:["A) Una nube de polvo","B) Capa que protege de radiación solar","C) Tipo de contaminación","D) Un gas contaminante"],correcta:1},
+      {texto:"¿Qué acción ayuda a reducir la huella de carbono?",opciones:["A) Usar transporte público","B) Usar más autos","C) Quemar basura","D) Contaminar ríos"],correcta:0},
+      {texto:"¿Qué problema genera la sobreexplotación de recursos naturales?",opciones:["A) Abundancia infinita","B) Agotamiento de recursos","C) Aire limpio","D) Más biodiversidad"],correcta:1},
+      {texto:"¿Qué es un ecosistema?",opciones:["A) Un edificio grande","B) Conjunto de seres vivos y su ambiente","C) Tipo de basura","D) Energía contaminante"],correcta:1},
+      {texto:"¿Por qué se deben reducir los combustibles fósiles?",opciones:["A) Producen más oxígeno","B) Generan gases que calientan el planeta","C) Son renovables","D) Limpian el aire"],correcta:1},
+      {texto:"¿Qué es el reciclaje de residuos orgánicos?",opciones:["A) Tirarlos al mar","B) Hacer compost","C) Quemarlos","D) Mezclarlos con plástico"],correcta:1}
+    ]
+  };
+  /* ===== LÓGICA ===== */
+function registrar(){
+  const n=document.getElementById('nombre').value.trim();
+  if(!n){document.getElementById('nombre').style.borderColor='#ff4444';return;}
+  jugador=n;
+  localStorage.setItem('jugador',n);
+  aplicarTema('menu');
+  mostrar('pMenu');
+  document.getElementById('bienvenida').textContent='👋 Hola, '+n+'!';
+  actualizarPuntosTotales();
+}
+
+function actualizarPuntosTotales(){
+  const total=parseInt(localStorage.getItem('puntos_'+jugador)||0);
+  document.getElementById('puntosTotales').textContent='⭐ Puntos totales: '+total;
+}
+
+function iniciar(niv){
+  nivel=niv;
+  const pool=[...preguntasDB[niv]];
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+  preguntas=pool.slice(0,10);
+  idx=0;puntos=0;vidas=3;
+  historial=[];
+  aplicarTema(niv);
+  const badge=document.getElementById('nivelBadge');
+  const etiquetas={facil:'🟢 FÁCIL',medio:'🟡 MEDIO',dificil:'🔴 DIFÍCIL'};
+  const colores={facil:'#39ff14',medio:'#ffe600',dificil:'#ff3333'};
+  badge.textContent=etiquetas[niv];
+  badge.style.color=colores[niv];
+  badge.style.borderColor=colores[niv];
+  mostrar('pJuego');
+  mostrarPregunta();
+}
+
+function mostrarPregunta(){
+  clearInterval(intervalo);
+  if(idx>=preguntas.length){finJuego(true);return;}
+  const q=preguntas[idx];
+  document.getElementById('pregunta').textContent=q.texto;
+  document.getElementById('puntosVal').textContent=puntos;
+  document.getElementById('vidasVal').textContent='❤️'.repeat(vidas);
+  document.getElementById('progressBar').style.width=((idx/preguntas.length)*100)+'%';
+  document.getElementById('mensaje').textContent='';
+  const op=document.getElementById('opciones');
+  op.innerHTML='';
+  q.opciones.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='opcion-btn';
+    b.textContent=o;
+    b.onclick=()=>responder(i,b);
+    op.appendChild(b);
+  });
+  tiempo=15;
+  document.getElementById('timerVal').textContent=tiempo;
+  document.getElementById('timerVal').classList.remove('timer-low');
+  intervalo=setInterval(()=>{
+    tiempo--;
+    document.getElementById('timerVal').textContent=tiempo;
+    if(tiempo<=5) document.getElementById('timerVal').classList.add('timer-low');
+    if(tiempo<=0){
+      clearInterval(intervalo);
+      // Registrar skip en historial
+      historial.push({texto:preguntas[idx].texto,opciones:preguntas[idx].opciones,correcta:preguntas[idx].correcta,elegida:-1,tipo:'skip'});
+      document.getElementById('mensaje').textContent='⏰ ¡Tiempo agotado!';
+      document.getElementById('mensaje').style.color='#ffaa00';
+      bloquearOpciones();
+      vidas--;
+      document.getElementById('vidasVal').textContent='❤️'.repeat(Math.max(0,vidas));
+      if(vidas<=0){setTimeout(()=>finJuego(false),1200);return;}
+      setTimeout(()=>{idx++;mostrarPregunta();},1500);
+    }
+  },1000);
+}
+
+function responder(i,btn){
+  clearInterval(intervalo);
+  bloquearOpciones();
+  const q=preguntas[idx];
+  const btns=document.querySelectorAll('.opcion-btn');
+  if(i===q.correcta){
+    btn.classList.add('correcta');
+    document.getElementById('bien').play().catch(()=>{});
+    const bonus=Math.ceil(tiempo/3);
+    puntos+=10+bonus;
+    document.getElementById('puntosVal').textContent=puntos;
+    document.getElementById('mensaje').textContent='✅ ¡Correcto! +'+(10+bonus)+' pts';
+    document.getElementById('mensaje').style.color='#00ff88';
+    document.getElementById('juegoCard').classList.add('anim-correct');
+    setTimeout(()=>document.getElementById('juegoCard').classList.remove('anim-correct'),400);
+    historial.push({texto:q.texto,opciones:q.opciones,correcta:q.correcta,elegida:i,tipo:'ok'});
+  }else{
+    btn.classList.add('incorrecta');
+    btns[q.correcta].classList.add('correcta');
+    document.getElementById('mal').play().catch(()=>{});
+    vidas--;
+    document.getElementById('vidasVal').textContent='❤️'.repeat(Math.max(0,vidas));
+    document.getElementById('mensaje').textContent='❌ Incorrecto. -1 vida';
+    document.getElementById('mensaje').style.color='#ff4444';
+    document.getElementById('juegoCard').classList.add('anim-wrong');
+    setTimeout(()=>document.getElementById('juegoCard').classList.remove('anim-wrong'),400);
+    historial.push({texto:q.texto,opciones:q.opciones,correcta:q.correcta,elegida:i,tipo:'fail'});
+    if(vidas<=0){setTimeout(()=>finJuego(false),1300);return;}
+  }
+  setTimeout(()=>{idx++;mostrarPregunta();},1400);
+}
+
+function bloquearOpciones(){
+  document.querySelectorAll('.opcion-btn').forEach(b=>{b.onclick=null;b.style.cursor='default';});
+}
+
+function finJuego(gano){
+  clearInterval(intervalo);
+  // Guardar puntos acumulados
+  const total=parseInt(localStorage.getItem('puntos_'+jugador)||0)+puntos;
+  localStorage.setItem('puntos_'+jugador,total);
+  // Guardar en ranking
+  guardarRanking(jugador,total);
+  // Mostrar pantalla de resultados
+  mostrarPantallaDResultados(gano);
+}
+
+/* ===== PANTALLA RESULTADOS ===== */
+function mostrarPantallaDResultados(gano){
+  aplicarTema(nivel);
+  // Título
+  const titulo=document.getElementById('resTitle');
+  const subtitulo=document.getElementById('resSubtitle');
+  if(gano){
+    titulo.textContent='🏆 ¡Quiz Completado!';
+    subtitulo.textContent=jugador+' — '+puntos+' puntos esta partida';
+  }else{
+    titulo.textContent='💀 Game Over';
+    subtitulo.textContent=jugador+' — llegaste a la pregunta '+(historial.length)+'/'+preguntas.length;
+  }
+  // Stats rápidas
+  const ok=historial.filter(h=>h.tipo==='ok').length;
+  const fail=historial.filter(h=>h.tipo==='fail').length;
+  const skip=historial.filter(h=>h.tipo==='skip').length;
+  const total=parseInt(localStorage.getItem('puntos_'+jugador)||0);
+  document.getElementById('resStats').innerHTML=`
+    <div class="res-stat"><div class="res-stat-val" style="color:#00ff88">${ok}</div><div class="res-stat-lbl">✅ Correctas</div></div>
+    <div class="res-stat"><div class="res-stat-val" style="color:#ff4444">${fail}</div><div class="res-stat-lbl">❌ Incorrectas</div></div>
+    <div class="res-stat"><div class="res-stat-val" style="color:#ffaa00">${skip}</div><div class="res-stat-lbl">⏰ Sin responder</div></div>
+    <div class="res-stat"><div class="res-stat-val">${puntos}</div><div class="res-stat-lbl">⭐ Pts partida</div></div>
+    <div class="res-stat"><div class="res-stat-val">${total}</div><div class="res-stat-lbl">🏅 Total acum.</div></div>
+  `;
+
+  // Lista detallada
+  const lista=document.getElementById('resultadosLista');
+  lista.innerHTML='';
+  historial.forEach((h,i)=>{
+    const li=document.createElement('li');
+    li.className='res-item '+h.tipo;
+    li.style.animationDelay=(i*0.06)+'s';
+
+    let icono=h.tipo==='ok'?'✅':h.tipo==='fail'?'❌':'⏰';
+    let etiquetaTipo=h.tipo==='ok'?'CORRECTO':h.tipo==='fail'?'INCORRECTO':'TIEMPO AGOTADO';
+
+    let detalle='';
+    if(h.tipo==='ok'){
+      detalle=`<div><span class="res-respuesta tu-resp-ok">Tu respuesta: ${h.opciones[h.elegida]}</span></div>`;
+    }else if(h.tipo==='fail'){
+      detalle=`
+        <div><span class="res-respuesta tu-resp-fail">Tu respuesta: ${h.opciones[h.elegida]}</span></div>
+        <div><span class="res-respuesta correcta-resp">Correcta: ${h.opciones[h.correcta]}</span></div>
+      `;
+    }else{
+      detalle=`<div><span class="res-respuesta skip-resp">No respondiste a tiempo</span></div>
+               <div><span class="res-respuesta correcta-resp">Correcta: ${h.opciones[h.correcta]}</span></div>`;
+    }
+
+    li.innerHTML=`
+      <div class="res-header">
+        <span class="res-icon">${icono}</span>
+        <span class="res-num">PREGUNTA ${i+1}</span>
+        <span style="font-size:0.7rem;margin-left:auto;opacity:0.5;font-family:'Orbitron',monospace;">${etiquetaTipo}</span>
+      </div>
+      <div class="res-pregunta">${h.texto}</div>
+      ${detalle}
+    `;
+    lista.appendChild(li);
+  });
+
+  mostrar('pResultados');
+}
+
+/* ===== RANKING ===== */
+function guardarRanking(nombre,totalPts){
+  let ranking=JSON.parse(localStorage.getItem('ecoRanking')||'[]');
+  const idx=ranking.findIndex(r=>r.nombre===nombre);
+  if(idx>=0){
+    ranking[idx].puntos=totalPts;
+  }else{
+    ranking.push({nombre,puntos:totalPts});
+  }
+  ranking.sort((a,b)=>b.puntos-a.puntos);
+  localStorage.setItem('ecoRanking',JSON.stringify(ranking));
+}
+
+function verRanking(){
+  aplicarTema('menu');
+  let ranking=JSON.parse(localStorage.getItem('ecoRanking')||'[]');
+  // Asegurarse que el jugador actual esté actualizado
+  if(jugador){
+    const total=parseInt(localStorage.getItem('puntos_'+jugador)||0);
+    const exists=ranking.findIndex(r=>r.nombre===jugador);
+    if(exists<0 && total>0){
+      ranking.push({nombre:jugador,puntos:total});
+      ranking.sort((a,b)=>b.puntos-a.puntos);
+      localStorage.setItem('ecoRanking',JSON.stringify(ranking));
+    }
+  }
+  const lista=document.getElementById('rankingList');
+  lista.innerHTML='';
+  if(ranking.length===0){
+    lista.innerHTML='<li class="rank-empty">Aún no hay jugadores registrados.<br>¡Sé el primero! 🏆</li>';
+  }else{
+    ranking.slice(0,10).forEach((r,i)=>{
+      const li=document.createElement('li');
+      const esYo=r.nombre===jugador;
+      li.className='ranking-item'+(esYo?' rank-you':'');
+      li.style.animationDelay=(i*0.07)+'s';
+      const medals=['🥇','🥈','🥉'];
+      const posClass=i===0?'gold':i===1?'silver':i===2?'bronze':'';
+      const posStr=i<3?medals[i]:`#${i+1}`;
+      li.innerHTML=`
+        <span class="rank-pos ${posClass}">${posStr}</span>
+        <span class="rank-name">${r.nombre}${esYo?' <span style="font-size:0.7rem;opacity:0.6;">(tú)</span>':''}</span>
+        <span class="rank-pts">${r.puntos} pts</span>
+      `;
+      lista.appendChild(li);
+    });
+  }
+  mostrar('pRanking');
+}
+window.onload=()=>{
+  aplicarTema('registro');
+  const saved=localStorage.getItem('jugador');
+  if(saved){
+    jugador=saved;
+    aplicarTema('menu');
+    mostrar('pMenu');
+    document.getElementById('bienvenida').textContent='👋 Hola de nuevo, '+saved+'!';
+    actualizarPuntosTotales();
+  }
+};
+</script>
+</body>
+</html>
